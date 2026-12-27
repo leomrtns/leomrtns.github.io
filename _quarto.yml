@@ -24,7 +24,7 @@ project:
 website:
   title: Leo Martins
   site-url: https://leomrtns.github.io
-  description: Computational biology, evolutionary genomics, and notes from the workbench.
+  description: Computational statistics and genomics signal processing.
   favicon: assets/design/favicon.svg
   search:
     location: navbar
@@ -37,6 +37,10 @@ website:
         href: projects/index.md
       - text: Blog
         href: blog/index.md
+      - text: Signal and Noise
+        href: https://leomrtns.github.io/signal-phylo-book/
+      - text: Curupixá docs
+        href: https://leomrtns.github.io/curupixa/
       - text: Publications
         href: publications/index.md
       - text: About
@@ -46,7 +50,7 @@ website:
         href: https://github.com/leomrtns
         aria-label: GitHub
   page-footer:
-    left: 'Leo Martins · Computational biology & evolutionary genomics'
+    left: 'Leo Martins · Computational statistics & genomics signal processing'
     right:
       - text: '<i class="bi bi-globe" aria-hidden="true"></i> Website'
         href: https://www.liverpool.ac.uk/people/leonardo-de-oliveira-martins

@@ -102,14 +102,18 @@ Edit `assets/css/theme.scss` for website appearance. `_quarto.yml` loads it afte
 | Role / selector in the theme | Image treatment | Background location |
 | --- | --- | --- |
 | Homepage illustration: `.hero-diagram` | Full image, automatic height, original saturation. | Its `.hero-science` container. |
-| Project cards: `.project-art img` | `saturate(.45)`; fills a 170px-high frame with `object-fit: cover`, positioned at `67% center`. Cropping is intentional in the current layout. | Its `.project-art` container. |
-| Blog introduction mascot: `.blog-mascot img` | `saturate(.45)`; fills a 210×145px frame with the same cropping and position as project artwork. | Its `.blog-mascot` container. |
+| Featured projects in `projects/_featured.md` | Square logos at full colour, shared by the homepage and Projects. | Transparent. |
+| Project logos: `.project-logo img` | Centred in a 160px frame using `object-fit: contain` at full colour. | The `.project-art` container. |
+| Other project artwork: `.project-art img` | Reduced saturation in a 160px frame using `object-fit: cover` at `67% center`. | The `.project-art` container. |
+| Blog mascot: `.blog-mascot img` | Reduced saturation and the same crop as other project artwork. | The `.blog-mascot` container. |
 | Blog listing thumbnails: `.quarto-listing-default .quarto-post .thumbnail img` | All use `saturate(.45)` and centred `object-fit: contain` in a 160px-high frame, showing the whole image. | The enclosing thumbnail link. |
 | Scientific figures inside articles | Original saturation; normal responsive sizing. | No shared decorative background is added by these rules. |
 
+The new logos in `assets/images/` come from the project repositories. The featured tools use the square variants from [Obuina](https://github.com/leomrtns/obuina/blob/main/assets/logo-square-obuina-light.svg), [Itauba](https://github.com/leomrtns/itauba/blob/main/assets/logo.itauba-square.png) and [phyloSMC](https://github.com/leomrtns/phyloSMC/blob/main/assets/logo.phyloSMC-square.png). [Amburana](https://github.com/leomrtns/amburana/blob/main/assets/logo-amburana.png) and [Phylobarcode](https://github.com/leomrtns/phylobarcode/blob/main/recipe/phylobarcode.png) use their README logos.
+
 No image uses `mix-blend-mode` in the website theme. Reduced saturation still changes image colours; it does not remove an opaque background. Transparent pixels reveal the container underneath, while opaque white stays white. The decorative background is outside the filtered image, so the filter does not desaturate the container itself. A plot selected as a blog thumbnail receives the thumbnail treatment there; its version inside the article remains unaffected.
 
-Change `--figure-background` and `--figure-wash` near the top of the theme to adjust the pale background/gradient. **The review summary panel also uses `--figure-wash`**, so it changes too. Some other colours are separate SCSS variables or literal values; changing one variable does not recolour the entire website. Project-card top borders alternate by `nth-child`, so rearranging cards changes their accent colours. The HTML image width/height attributes describe the existing artwork; review these and the fixed frames when replacing images of different proportions.
+Change `--figure-background` and `--figure-wash` near the top of the theme to adjust the pale background/gradient. **The review summary panel also uses `--figure-wash`**, so it changes too. Some other colours are separate SCSS variables or literal values; changing one variable does not recolour the entire website. The HTML image width/height attributes describe the existing artwork; review these and the fixed frames when replacing images of different proportions.
 
 ## Maintenance caveats retained intentionally
 
@@ -117,9 +121,9 @@ These are current behaviours to account for when editing. They were documented d
 
 ### Publishing validation is tied to current content
 
-`scripts/validate-site.py` runs in GitHub Actions and can block publication even when Quarto renders successfully. It currently requires exactly **14 project cards on Projects and three on the homepage**, the Liverpool profile URL and all seven footer icons, the configured ORCID link, and the exact HTML text `<summary>Reviewing by journal</summary>`. It also rejects a Binfie category shortcut on Projects and requires a thumbnail for each listed article.
+`scripts/validate-site.py` runs in GitHub Actions and can block publication even when Quarto renders successfully. It currently requires exactly **18 project illustrations on Projects and three on the homepage**, the Liverpool profile URL and all seven footer icons, the configured ORCID link, and the exact HTML text `<summary>Reviewing by journal</summary>`. It also rejects a Binfie category shortcut on Projects and requires a thumbnail for each listed article.
 
-When deliberately adding/removing project cards, changing footer links, or renaming the reviewing disclosure, update the corresponding checks as part of that edit. Their current locations can be found by searching the validator for `project-art`, `footer`, `ORCID`, or `Reviewing by journal`. Run a full render and validation before pushing. A failed workflow leaves the previous successful deployment online.
+When deliberately adding or removing illustrated project cards, changing footer links, or renaming the reviewing disclosure, update the corresponding checks as part of that edit. Their current locations can be found by searching the validator for `project-art`, `footer`, `ORCID`, or `Reviewing by journal`. Run a full render and validation before pushing. A failed workflow leaves the previous successful deployment online.
 
 ### Post structure, templates, and computations
 
@@ -133,7 +137,7 @@ When deliberately adding/removing project cards, changing footer links, or renam
 
 ### Pages, paths, and archived URLs
 
-- New posts enter Blog, categories, search, and RSS automatically. Homepage featured articles and project cards are authored manually in `index.md` and `projects/index.md`.
+- New posts enter Blog, categories, search, and RSS automatically. Edit the featured articles in `index.md`. Both the homepage and Projects include `projects/_featured.md` for the three featured tools. Edit the remaining projects in `projects/index.md`.
 - Add a new top-level page to `project.render` in `_quarto.yml`; add its navigation entry separately. The validator also has an explicit list of main pages if you want the new page checked.
 - `_site/` is configured in `_quarto.yml`, but also named in the workflow and validator. Changing the output directory requires updating all of those; the post-render script reads Quarto's output-directory environment variable with `_site` as fallback.
 - The site URL and footer identity are configured in `_quarto.yml`; the ORCID ID is also embedded in `scripts/update-publications.py` and the validator. Moving the website to a repository subpath would require reviewing root-relative links and these settings.

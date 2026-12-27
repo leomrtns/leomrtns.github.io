@@ -1,6 +1,5 @@
 ---
-title: About Leo 
-description: Bayesian Computational Biology · Data Engineering · University of Liverpool
+title: About Leo
 toc: false
 ---
 
