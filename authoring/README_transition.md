@@ -107,15 +107,16 @@ The former `assets/design/theme.scss` was moved here; the unused Jekyll `assets/
 | --- | --- | --- |
 | Homepage illustration: `.hero-diagram` | Full image, automatic height, original saturation. | Its `.hero-science` container. |
 | Featured projects in `projects/_featured.md` | Square logos at full colour, shared by the homepage and Projects. | Transparent. |
-| Project logos: `.project-logo img` | Centred in a 160px frame using `object-fit: contain` at full colour. | The `.project-art` container. |
-| Other project artwork: `.project-art img` | Reduced saturation in a 160px frame using `object-fit: cover` at `67% center`. | The `.project-art` container. |
-| Blog mascot: `.blog-mascot img` | Reduced saturation and the same crop as other project artwork. | The `.blog-mascot` container. |
+| Other project artwork in `.project-art` | Centred at its natural aspect ratio in a 150px space with vertical padding. | Transparent. |
+| Blog mascot in `.blog-mascot` | Reduced saturation with `object-fit: cover` at `67% center`. | The `.blog-mascot` container. |
 | Blog listing thumbnails: `.quarto-listing-default .quarto-post .thumbnail img` | All use `saturate(.45)` and centred `object-fit: contain` in a 160px-high frame, showing the whole image. | The enclosing thumbnail link. |
 | Scientific figures inside articles | Original saturation; normal responsive sizing. | No shared decorative background is added by these rules. |
 
 The new logos in `assets/images/` come from the project repositories. The featured tools use the square variants from [Obuina](https://github.com/leomrtns/obuina/blob/main/assets/logo-square-obuina-light.svg), [Itauba](https://github.com/leomrtns/itauba/blob/main/assets/logo.itauba-square.png) and [phyloSMC](https://github.com/leomrtns/phyloSMC/blob/main/assets/logo.phyloSMC-square.png). [Amburana](https://github.com/leomrtns/amburana/blob/main/assets/logo-amburana.png) and [Phylobarcode](https://github.com/leomrtns/phylobarcode/blob/main/recipe/phylobarcode.png) use their README logos.
 
-No image uses `mix-blend-mode` in the website theme. Reduced saturation still changes image colours; it does not remove an opaque background. Transparent pixels reveal the container underneath, while opaque white stays white. The decorative background is outside the filtered image, so the filter does not desaturate the container itself. A plot selected as a blog thumbnail receives the thumbnail treatment there; its version inside the article remains unaffected.
+[Sumaúma](https://github.com/leomrtns/sumauma/blob/main/assets/logo-sumauma.round-dark-04.png) uses the round logo from its README. Curupixá and Curupixá applications share the existing owl.
+
+The Projects page includes SVG filters and styles from `projects/_artwork.html`. Add a class to the project card to apply a filter. Use `.project-ink` for diagrams on white paper and `.project-paint` for paintings with a faint wash. The `.project-photo` treatment removes the sky from Cumaru and frames the tree in a circle. These treatments adapt to dark mode and leave the original files unchanged. Other logos display in their original colours.
 
 Change `--figure-background` and `--figure-wash` near the top of the theme to adjust the light backing behind transparent figures in both modes. The review summary and block quotes use `$panel-bg` from the active palette. Check image dimensions and framing when replacing artwork.
 
@@ -125,7 +126,7 @@ These are current behaviours to account for when editing. They were documented d
 
 ### Publishing validation is tied to current content
 
-`scripts/validate-site.py` runs in GitHub Actions and can block publication even when Quarto renders successfully. It currently requires exactly **18 project illustrations on Projects and three on the homepage**, the Liverpool profile URL and all seven footer icons, the configured ORCID link, and the exact HTML text `<summary>Reviewing by journal</summary>`. It also rejects a Binfie category shortcut on Projects and requires a thumbnail for each listed article.
+`scripts/validate-site.py` runs in GitHub Actions and can block publication even when Quarto renders successfully. It currently requires exactly **21 project illustrations on Projects and three on the homepage**, the Liverpool profile URL and all seven footer icons, the configured ORCID link, and the exact HTML text `<summary>Reviewing by journal</summary>`. It also rejects a Binfie category shortcut on Projects and requires a thumbnail for each listed article.
 
 When deliberately adding or removing illustrated project cards, changing footer links, or renaming the reviewing disclosure, update the corresponding checks as part of that edit. Their current locations can be found by searching the validator for `project-art`, `footer`, `ORCID`, or `Reviewing by journal`. Run a full render and validation before pushing. A failed workflow leaves the previous successful deployment online.
 

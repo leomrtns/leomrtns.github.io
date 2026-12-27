@@ -1,0 +1,39 @@
+<!-- Apply transparency to the thumbnails only, leaving the source files intact. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <!-- Fade near-white paper to transparent and preserve existing transparent areas. -->
+    <filter id="project-ink" color-interpolation-filters="sRGB">
+      <feColorMatrix values="1 0 0 0 0
+                             0 1 0 0 0
+                             0 0 1 0 0
+                            -1 -1 -1 0 2.93"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="1.15" intercept="-.07"/>
+      </feComponentTransfer>
+    </filter>
+    <!-- The paintings have a faint wash. The sky in the photograph is more opaque. -->
+    <filter id="project-paint" color-interpolation-filters="sRGB">
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="1.7" intercept="-.09"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="project-sky" color-interpolation-filters="sRGB">
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="3.3" intercept="-2.3"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+  <style>
+    .project-ink img { filter: url("#project-ink") saturate(.55); }
+    .project-paint img { filter: url("#project-paint") saturate(.8); }
+    .project-photo img {
+      /* A circular window on the centre of the 1250 × 500 photograph. */
+      clip-path: ellipse(20% 50%);
+      filter: url("#project-sky") saturate(1.4) brightness(1.25);
+    }
+    .quarto-dark .project-ink img { filter: url("#project-ink") invert(1) hue-rotate(180deg) saturate(.55) brightness(1.1); }
+    .quarto-dark .project-paint img { filter: url("#project-paint") brightness(2) contrast(.85) saturate(.75); }
+    .quarto-dark .project-photo img { filter: url("#project-sky") brightness(1.9) saturate(1.1); }
+  </style>
+</svg>

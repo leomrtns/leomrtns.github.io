@@ -87,7 +87,7 @@ if blog.count('class="thumbnail-image"') != len(article_pages):
 if 'category=Binfie' in (OUT / 'projects/index.html').read_text():
   errors.append('The removed Binfie category shortcut is still on Projects')
 # The three featured projects appear on both pages. Books and guides are text-only.
-for relative, count in [('projects/index.html', 18), ('index.html', 3)]:
+for relative, count in [('projects/index.html', 21), ('index.html', 3)]:
   if (OUT / relative).read_text().count('class="project-art"') != count:
     errors.append(f'Missing project artwork: {relative}')
 publications = (OUT / 'publications/index.html').read_text()
