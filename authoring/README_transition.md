@@ -66,7 +66,7 @@ The annotated tag [`legacy-website-2026-09-08`](https://github.com/leomrtns/leom
 - `posts/<YYMMDD-slug>/index.md` or `index.ipynb`: the nine published articles.
 - `old/_drafts/`: the five original unpublished drafts, excluded from rendering and deployment.
 - `authoring/templates/`: starter Markdown, notebook, and computational posts; excluded from the website.
-- `assets/css/theme.scss`: the single active custom stylesheet for site-wide typography, colours, code blocks, and figure layout, layered on Quarto's Cosmo theme.
+- `assets/css/theme.scss` controls layout and typography. The light and dark palettes live in `assets/css/light.scss` and `assets/css/dark.scss`.
 - `assets/design/leo.mplstyle`: matching Matplotlib defaults for future figures.
 - `assets/design/posts/`: schematic thumbnails for the technical articles.
 - `doxygen-biomcmclib/` and `SpecImage/`: original documentation resources copied unchanged.
@@ -95,7 +95,11 @@ Post folders now use `YYMMDD-title`. The nine existing entries use their recorde
 
 ## Styling and image roles
 
-Edit `assets/css/theme.scss` for website appearance. `_quarto.yml` loads it after Quarto's Cosmo theme. The former `assets/design/theme.scss` was moved here; the unused Jekyll `assets/css/main.scss` was archived as `old/assets/css/main.scss`. The independent styles inside `SpecImage/` belong to that preserved showcase and are not the Quarto website theme.
+Quarto opens the website in light mode for new readers. The moon and sun button in the navigation bar switches themes and remembers the choice in the browser. Each theme combines Cosmo with `assets/css/theme.scss` and its own palette in `assets/css/light.scss` or `assets/css/dark.scss`.
+
+To change the backgrounds, put WebP files under `assets/backgrounds/` and edit `$page-art` and `$header-art` in the corresponding palette. The shared theme sets the crop and opacity for desktop and mobile screens. Check the menu, text and notebook output in both modes after a change.
+
+The former `assets/design/theme.scss` was moved here; the unused Jekyll `assets/css/main.scss` was archived as `old/assets/css/main.scss`. The independent styles inside `SpecImage/` belong to that preserved showcase and are not the Quarto website theme.
 
 `assets/design/leo.mplstyle` styles newly generated Matplotlib plots, not website HTML. Existing generated illustrations remain under `assets/design/`; shared new images can go in `assets/images/`. Put an article's own figures and downloads beside its `index.md`, `index.qmd`, or `index.ipynb`. Image styling no longer tests for `logo_` in filenames or `design/posts/` in paths. Moving an image only requires updating its references, not its styling rules.
 
@@ -113,7 +117,7 @@ The new logos in `assets/images/` come from the project repositories. The featur
 
 No image uses `mix-blend-mode` in the website theme. Reduced saturation still changes image colours; it does not remove an opaque background. Transparent pixels reveal the container underneath, while opaque white stays white. The decorative background is outside the filtered image, so the filter does not desaturate the container itself. A plot selected as a blog thumbnail receives the thumbnail treatment there; its version inside the article remains unaffected.
 
-Change `--figure-background` and `--figure-wash` near the top of the theme to adjust the pale background/gradient. **The review summary panel also uses `--figure-wash`**, so it changes too. Some other colours are separate SCSS variables or literal values; changing one variable does not recolour the entire website. The HTML image width/height attributes describe the existing artwork; review these and the fixed frames when replacing images of different proportions.
+Change `--figure-background` and `--figure-wash` near the top of the theme to adjust the light backing behind transparent figures in both modes. The review summary and block quotes use `$panel-bg` from the active palette. Check image dimensions and framing when replacing artwork.
 
 ## Maintenance caveats retained intentionally
 

@@ -30,7 +30,6 @@ website:
     location: navbar
     type: overlay
   navbar:
-    background: light
     title: 'Leo Martins<span class="brand-dot">.</span>'
     left:
       - text: Projects
@@ -70,7 +69,10 @@ website:
   draft-mode: gone
 format:
   html:
-    theme: [cosmo, assets/css/theme.scss]
+    theme:
+      light: [cosmo, assets/css/theme.scss, assets/css/light.scss]
+      dark: [cosmo, assets/css/theme.scss, assets/css/dark.scss]
+    respect-user-color-scheme: false
     toc: true
     toc-title: On this page
     code-copy: true
